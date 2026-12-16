@@ -3,6 +3,7 @@
 
 	let username = $state('');
 	let password = $state('');
+	let failedAttempts = $state(0);
 
 	function login(event: SubmitEvent) {
 		event.preventDefault();
@@ -12,6 +13,7 @@
 			window.location.href = `${import.meta.env.BASE_URL}3/6ba2bf`;
 		} else {
 			console.log('Incorrect username or password');
+			failedAttempts++;
 		}
 	}
 </script>
@@ -23,6 +25,11 @@
 			<input placeholder="Password" id="maxslarsson_password_puzzle_2" bind:value={password} />
 			<button type="submit">Login</button>
 		</form>
+		{#if failedAttempts}
+			{#key failedAttempts}
+				<p class="error" role="alert">Incorrect username or password</p>
+			{/key}
+		{/if}
 	</div>
 </Puzzle>
 
@@ -38,6 +45,28 @@
 
 	button {
 		margin: 30px 50px;
+	}
+
+	.error {
+		margin: 0 0 30px;
+		color: #ff6b6b;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.error {
+			animation: shake 350ms ease-in-out;
+		}
+	}
+
+	@keyframes shake {
+		20%,
+		60% {
+			transform: translateX(-6px);
+		}
+		40%,
+		80% {
+			transform: translateX(6px);
+		}
 	}
 
 	div {
